@@ -11,13 +11,13 @@ pipeline {
 
     	stage('Build Image') {
 	    steps {
-		sh docker build -t team-skeleton:${BUILD_NUMBER} .
+		sh 'docker build -t team-skeleton:${BUILD_NUMBER} .'
 	    }
 	}
 
 	stage('Test') {
 	    steps {
-		sh mvn -B test
+		sh 'mvn -B test'
 		post { always { junit 'target/surefire-reports/*.xml' } }
 	    }
 	}
